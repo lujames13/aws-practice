@@ -12,6 +12,7 @@ often from AWS Solutions Architect Professional practice questions, and turns it
 
 | # | Lab | Claim under test | Status |
 |---|-----|------------------|--------|
+| 01 | [Synchronous vs. queued ingestion](01-sync-vs-queued-ingestion/) | A queue keeps the API fast and loses nothing during overload, but results arrive later | In progress |
 
 ## Getting started
 

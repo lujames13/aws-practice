@@ -48,22 +48,32 @@ def load_items(path):
 
 
 def analyse_run(name, items, scale):
+    queued = name.endswith("queued")
     rows = load_run(name)
     accepted = {row[0] for row in rows if 200 <= row[3] < 300}
-    stored = {id_: times for id_, times in items.items() if id_.startswith(name + "-")}
+    stored = {row[0]: items[row[0]] for row in rows if row[0] in items}
     phases = {}
     for phase in PHASES:
         subset = [r for r in rows if phase_of(r[2], scale) == phase]
         ok = [r for r in subset if 200 <= r[3] < 300]
-        delays = [(stored[r[0]][1] - r[1]) / 1000 for r in ok if r[0] in stored]
+        if queued:
+            delays = [(stored[r[0]][1] - r[1]) / 1000 for r in ok if r[0] in stored]
+        else:
+            # stored_at is taken before any database retry, so use the response time:
+            # the direct path answers only once the item is stored.
+            delays = [r[4] / 1000 for r in ok if r[0] in stored]
         phases[phase] = {
             "requests": len(subset),
             "error_rate_pct": 100 * (1 - len(ok) / len(subset)) if subset else None,
             "latency_ms": {f"p{q}": percentile([r[4] for r in subset], q) for q in (50, 95, 99)},
+            "accepted_latency_ms": {f"p{q}": percentile([r[4] for r in ok], q) for q in (50, 95, 99)},
             "stored_after_s": {f"p{q}": percentile(delays, q) for q in (50, 95, 99)},
         }
     spike_end = max(r[1] for r in rows if r[2] < 210 * scale)
     summary = json.loads((RAW / f"{name}.json").read_text())
+    last_stored = max(t[1] for t in stored.values())
+    draining = sum(t[1] > spike_end for t in stored.values())
+    drain_s = (last_stored - spike_end) / 1000
     return {
         "requests": len(rows),
         "not_sent_by_load_generator": summary["dropped"],
@@ -72,7 +82,8 @@ def analyse_run(name, items, scale):
         "accepted": len(accepted),
         "accepted_but_not_stored": len(accepted - stored.keys()),
         "stored": len(stored),
-        "drain_after_spike_s": max(0, max(t[1] for t in stored.values()) - spike_end) / 1000,
+        "drain_after_spike_s": drain_s if queued else None,
+        "drain_rate_per_s": draining / drain_s if queued else None,
         "phases": phases,
     }, rows
 
@@ -98,13 +109,19 @@ def report(runs, limits):
                 + " | ".join(spread([c["latency_ms"][p] for c in cells]) for p in ("p50", "p95", "p99"))
                 + f" | {spread([c['stored_after_s']['p99'] for c in cells], 1)} |"
             )
+    lines += ["", "Accepted requests only, spike 2nd half:", ""]
+    lines += ["| Path | p50 ms | p95 ms | p99 ms |", "|---|---|---|---|"]
+    for path in PATHS:
+        cells = [r["phases"]["spike 2nd half"]["accepted_latency_ms"] for r in runs[path]]
+        lines.append(f"| {path} | " + " | ".join(spread([c[p] for c in cells]) for p in ("p50", "p95", "p99")) + " |")
     lines += ["", "| Per round | direct | queued |", "|---|---|---|"]
     for label, key, digits in (
         ("Requests sent", "requests", 0),
         ("Rejected", "rejected", 0),
         ("Accepted", "accepted", 0),
         ("Accepted but never stored", "accepted_but_not_stored", 0),
-        ("Last item stored after spike end, s", "drain_after_spike_s", 0),
+        ("Queue drain time after the spike, s", "drain_after_spike_s", 0),
+        ("Items stored per second while draining", "drain_rate_per_s", 1),
         ("Not sent by the load generator", "not_sent_by_load_generator", 0),
     ):
         lines.append(f"| {label} | " + " | ".join(spread([r[key] for r in runs[p]], digits) for p in PATHS) + " |")
@@ -123,9 +140,9 @@ def report(runs, limits):
 
 def draw(rows_by_path, depth, scale):
     figure, axes = plt.subplots(3, 1, figsize=(10, 9), sharex=True)
-    start = min(r[1] for rows in rows_by_path.values() for r in rows)
     bucket = 5
     for path, rows in rows_by_path.items():
+        start = min(r[1] for r in rows)  # the paths run in turn, so align their starts
         latency, failed = defaultdict(list), defaultdict(list)
         for _, sent, _, status, duration in rows:
             slot = (sent - start) // (bucket * 1000) * bucket
@@ -134,11 +151,12 @@ def draw(rows_by_path, depth, scale):
         slots = sorted(latency)
         axes[0].plot(slots, [percentile(latency[s], 95) for s in slots], color=COLORS[path], label=path)
         axes[1].plot(slots, [100 * statistics.mean(failed[s]) for s in slots], color=COLORS[path], label=path)
+    start = min(r[1] for r in rows_by_path["queued"])
     axes[2].plot([(t - start) / 1000 for t, _ in depth], [n for _, n in depth], color=COLORS["queued"])
     axes[0].set_ylabel("p95 latency, ms")
     axes[1].set_ylabel("Rejected, %")
     axes[2].set_ylabel("Messages waiting")
-    axes[2].set_xlabel("Seconds since the start of round 1")
+    axes[2].set_xlabel("Seconds since the start of each path's run")
     axes[0].legend(frameon=False)
     for axis in axes:
         axis.axvspan(30 * scale, 210 * scale, color="#94a3b8", alpha=0.18, lw=0)

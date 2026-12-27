@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run the experiment on the load generator, then analyse it locally.
-# Full run: about 50 minutes. Smoke test: ROUNDS=1 SCALE=0.05 make test
+# Full run: about 80 minutes. Smoke test: ROUNDS=1 SCALE=0.05 make test
 set -euo pipefail
 cd "$(dirname "$0")"
 export AWS_PAGER=""
@@ -38,6 +38,7 @@ started="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 echo "Running $ROUNDS round(s)"
 while :; do
   sleep 10
+  [ "$SECONDS" -lt 9600 ] || { echo "timed out waiting for the load generator" >&2; exit 1; }
   status="$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$INSTANCE" \
     --query Status --output text 2>/dev/null || echo Pending)"
   case "$status" in

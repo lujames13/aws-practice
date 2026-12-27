@@ -3,7 +3,11 @@
 > **Claim under test:** a queue keeps the API fast and loses no accepted requests when
 > traffic exceeds backend capacity, but results arrive later.
 
-**Status:** code complete, not yet deployed. Results are pending.
+**Result: supported, with two caveats.** At 4 times the sustainable load, the direct path rejected
+66% of requests once its burst capacity ran out. The queued path rejected none and kept p99 latency
+at 42 ms. The price was delay: the last items were stored about 16 minutes later. The caveats are
+that neither path lost an *accepted* request, and that a low Lambda limit shaped the direct path's
+failures.
 
 ## Problem
 
@@ -81,13 +85,13 @@ Region `us-east-1`, checked 2026-12-27, before free tier and credits.
 |---|---|
 | Running, per hour: t3.small, public IPv4, disk, two provisioned tables | about $0.07 |
 | Full experiment requests: API Gateway, Lambda, SQS | about $0.30 |
-| **One full session, about 75 minutes** | **about $0.40** |
+| **One full session, about 100 minutes** | **about $0.40** |
 
 ## Run it
 
 ```bash
 make up     # build
-make test   # full experiment, about 50 minutes
+make test   # full experiment, about 80 minutes
 make down   # destroy, then check nothing is left
 ```
 
@@ -97,17 +101,59 @@ meaningful.
 ## Experiment
 
 **Method.** k6 runs on EC2 in the same region and sends 10 requests per second for 30 seconds, 100
-for 3 minutes, then 10 for 30 seconds. Both paths receive this load at the same time, for 3 rounds.
+for 3 minutes, then 10 for 30 seconds. The paths take turns, for 3 rounds.
 The load is open-model: requests arrive on schedule even if responses slow down.
 
 - **Lost requests** are counted by ID: every accepted ID must be in the table.
 - **Banked capacity.** DynamoDB saves up to 300 seconds of unused capacity for bursts, about 7,500
-  writes here. Every round starts after a 5-minute rest, so the direct path is expected to cope for
+  writes here. The direct table always rests for at least 5 minutes before its turn, so the direct path was expected to cope for
   roughly the first 90 seconds. Results are therefore split into halves of the spike.
-- **Why 50 minutes.** That rest, plus waiting for the queue to drain, takes most of the time.
+- **Why 80 minutes.** The first rest, plus waiting for the queue to drain, takes most of the time.
+- **Lambda concurrency.** The test account allows only 10 concurrent executions, far below the usual
+  1,000. Running the paths together would let the consumers take slots from the direct path.
 - **Limits.** The report includes DynamoDB and Lambda throttles, to show which limit was reached.
 
-**Results.** Pending the first deployment.
+### Results
+
+Measured on 2026-12-28. Values are the median of 3 rounds. The [full tables](experiment/results/results.md)
+include ranges and all phases.
+
+| | Direct | Queued |
+|---|---|---|
+| Rejected, first half of the spike | 0.1% | 0% |
+| **Rejected, second half of the spike** | **66%** | **0%** |
+| p50 / p99 latency of accepted requests, second half | 23 / 1,557 ms | 7 / 42 ms |
+| Accepted requests never stored | 0 | 0 |
+| **Time until stored, p99, second half** | **1.6 s** | **978 s** |
+| Time to drain the queue after the spike | not applicable | 982 s |
+
+![Round 1 timeline](experiment/results/timeline.png)
+
+### What it shows
+
+1. **The queue turned rejections into waiting.** Both paths stored every request they accepted. The
+   difference is that the direct path turned away 5,950 of 18,599 requests per round, and those
+   callers had to retry or lose their data.
+2. **Burst capacity hid the problem for about 90 seconds.** A short load test would have passed the
+   direct design. Capacity tests need to outlast the burst allowance.
+3. **Two limits combined on the direct path.** DynamoDB most likely throttled first, as
+   failures began when its burst capacity should have run out. Retries then kept functions busy
+   longer, which used up the account's 10 concurrent executions, and Lambda refused most of the
+   rest: 16,639 Lambda throttles against 4,075 DynamoDB write throttles.
+   With the usual limit of 1,000, expect fewer instant rejections and more slow ones. The table would
+   still sustain only 25 writes per second. This lab did not test that case.
+4. **Fast failures make averages misleading.** During overload the direct path's overall p50 *fell*
+   to 14 ms, because most rejections are instant. Always read latency together with the error rate.
+5. **The consumer was slower than designed.** It drained 15.6 items per second, not 24. In a
+   10-minute sample, each batch took about 0.76 s but the 2 consumers averaged only 1.2 busy at a
+   time, with idle gaps between batches. Pacing sets a ceiling, not a rate, so size consumers from
+   measured throughput.
+
+### Limits of this experiment
+
+- One region, one payload size and one load shape, with 3 rounds on the same day.
+- The direct path always ran before the queued path in each round.
+- Clients did not retry. Real clients often do, which would add load to the direct path.
 
 ## Cleanup
 

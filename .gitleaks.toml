@@ -1,0 +1,32 @@
+title = "aws-practice privacy rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "aws-account-id"
+description = "12-digit number that may be an AWS account ID"
+regex = '''(?:^|[^0-9A-Za-z.])([0-9]{12})(?:$|[^0-9A-Za-z])'''
+secretGroup = 1
+  [[rules.allowlists]]
+  description = "AWS documentation placeholder accounts"
+  regexTarget = "secret"
+  regexes = ['''^(123456789012|111122223333|444455556666)$''']
+
+[[rules]]
+id = "email-address"
+description = "Email address"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'''
+  [[rules.allowlists]]
+  regexTarget = "match"
+  regexes = ['''@example\.(com|org|net)$''', '''^noreply@anthropic\.com$''']
+
+# Captures only the username: the default allowlist ignores secrets shaped like paths.
+[[rules]]
+id = "home-directory"
+description = "Absolute home path that reveals a username"
+regex = '''/(?:home|Users)/([a-z][a-z0-9_-]+)'''
+secretGroup = 1
+  [[rules.allowlists]]
+  regexTarget = "secret"
+  regexes = ['''^(ec2-user|ubuntu)$''']

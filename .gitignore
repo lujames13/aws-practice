@@ -1,0 +1,22 @@
+# Terraform: state and variables can contain account IDs, ARNs and secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+crash*.log
+
+# Raw experiment output; only sanitized summaries are committed
+**/experiment/raw/
+
+# Private strings for the privacy check, one per line
+.privacy-terms
+
+# Build output and environments
+**/build/
+.venv/
+__pycache__/
+node_modules/
+.env*
+.claude/settings.local.json

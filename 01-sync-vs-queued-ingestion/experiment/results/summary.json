@@ -1,0 +1,573 @@
+{
+  "rounds": {
+    "direct": [
+      {
+        "requests": 18599,
+        "not_sent_by_load_generator": 0,
+        "rejected": 5986,
+        "status_codes": {
+          "200": 12613,
+          "503": 5986
+        },
+        "accepted": 12613,
+        "accepted_but_not_stored": 0,
+        "stored": 12613,
+        "drain_after_spike_s": null,
+        "drain_rate_per_s": null,
+        "phases": {
+          "baseline": {
+            "requests": 299,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 33.418964,
+              "p95": 43.139097,
+              "p99": 52.192957
+            },
+            "accepted_latency_ms": {
+              "p50": 33.418964,
+              "p95": 43.139097,
+              "p99": 52.192957
+            },
+            "stored_after_s": {
+              "p50": 0.033418964,
+              "p95": 0.043139097,
+              "p99": 0.052192957
+            }
+          },
+          "spike 1st half": {
+            "requests": 9000,
+            "error_rate_pct": 0.06666666666667043,
+            "latency_ms": {
+              "p50": 26.568993,
+              "p95": 35.728476,
+              "p99": 43.956077
+            },
+            "accepted_latency_ms": {
+              "p50": 26.571342,
+              "p95": 35.731419,
+              "p99": 44.016722
+            },
+            "stored_after_s": {
+              "p50": 0.026571342,
+              "p95": 0.035731419,
+              "p99": 0.044016722
+            }
+          },
+          "spike 2nd half": {
+            "requests": 9000,
+            "error_rate_pct": 66.44444444444444,
+            "latency_ms": {
+              "p50": 13.939665,
+              "p95": 436.459685,
+              "p99": 2124.382067
+            },
+            "accepted_latency_ms": {
+              "p50": 25.822336,
+              "p95": 37.125213,
+              "p99": 1552.802923
+            },
+            "stored_after_s": {
+              "p50": 0.025822336,
+              "p95": 0.037125213000000004,
+              "p99": 1.552802923
+            }
+          },
+          "recovery": {
+            "requests": 300,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 26.196871,
+              "p95": 36.803245,
+              "p99": 42.545699
+            },
+            "accepted_latency_ms": {
+              "p50": 26.196871,
+              "p95": 36.803245,
+              "p99": 42.545699
+            },
+            "stored_after_s": {
+              "p50": 0.026196871,
+              "p95": 0.036803245,
+              "p99": 0.042545699
+            }
+          }
+        }
+      },
+      {
+        "requests": 18599,
+        "not_sent_by_load_generator": 0,
+        "rejected": 5950,
+        "status_codes": {
+          "200": 12649,
+          "503": 5950
+        },
+        "accepted": 12649,
+        "accepted_but_not_stored": 0,
+        "stored": 12649,
+        "drain_after_spike_s": null,
+        "drain_rate_per_s": null,
+        "phases": {
+          "baseline": {
+            "requests": 299,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 30.011733,
+              "p95": 41.252671,
+              "p99": 697.323889
+            },
+            "accepted_latency_ms": {
+              "p50": 30.011733,
+              "p95": 41.252671,
+              "p99": 697.323889
+            },
+            "stored_after_s": {
+              "p50": 0.030011733,
+              "p95": 0.041252671,
+              "p99": 0.697323889
+            }
+          },
+          "spike 1st half": {
+            "requests": 9000,
+            "error_rate_pct": 0.0888888888888939,
+            "latency_ms": {
+              "p50": 23.652155,
+              "p95": 30.572695,
+              "p99": 36.109642
+            },
+            "accepted_latency_ms": {
+              "p50": 23.658964,
+              "p95": 30.573501,
+              "p99": 36.21706
+            },
+            "stored_after_s": {
+              "p50": 0.023658964,
+              "p95": 0.030573501,
+              "p99": 0.036217059999999995
+            }
+          },
+          "spike 2nd half": {
+            "requests": 9000,
+            "error_rate_pct": 65.91111111111111,
+            "latency_ms": {
+              "p50": 13.354367,
+              "p95": 337.071085,
+              "p99": 2124.261031
+            },
+            "accepted_latency_ms": {
+              "p50": 23.012993,
+              "p95": 31.444858,
+              "p99": 1556.834742
+            },
+            "stored_after_s": {
+              "p50": 0.023012993000000002,
+              "p95": 0.031444858,
+              "p99": 1.556834742
+            }
+          },
+          "recovery": {
+            "requests": 300,
+            "error_rate_pct": 3.3333333333333326,
+            "latency_ms": {
+              "p50": 23.945888,
+              "p95": 33.91273,
+              "p99": 1717.68438
+            },
+            "accepted_latency_ms": {
+              "p50": 23.999899,
+              "p95": 31.382048,
+              "p99": 2052.86534
+            },
+            "stored_after_s": {
+              "p50": 0.023999898999999998,
+              "p95": 0.031382048,
+              "p99": 2.05286534
+            }
+          }
+        }
+      },
+      {
+        "requests": 18599,
+        "not_sent_by_load_generator": 0,
+        "rejected": 5937,
+        "status_codes": {
+          "200": 12662,
+          "503": 5937
+        },
+        "accepted": 12662,
+        "accepted_but_not_stored": 0,
+        "stored": 12662,
+        "drain_after_spike_s": null,
+        "drain_rate_per_s": null,
+        "phases": {
+          "baseline": {
+            "requests": 299,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 26.653996,
+              "p95": 37.376228,
+              "p99": 661.608687
+            },
+            "accepted_latency_ms": {
+              "p50": 26.653996,
+              "p95": 37.376228,
+              "p99": 661.608687
+            },
+            "stored_after_s": {
+              "p50": 0.026653996,
+              "p95": 0.037376228,
+              "p99": 0.6616086870000001
+            }
+          },
+          "spike 1st half": {
+            "requests": 9000,
+            "error_rate_pct": 0.14444444444444704,
+            "latency_ms": {
+              "p50": 23.821651,
+              "p95": 31.283459,
+              "p99": 36.025184
+            },
+            "accepted_latency_ms": {
+              "p50": 23.828135,
+              "p95": 31.301198,
+              "p99": 36.038978
+            },
+            "stored_after_s": {
+              "p50": 0.023828135,
+              "p95": 0.031301198,
+              "p99": 0.036038978
+            }
+          },
+          "spike 2nd half": {
+            "requests": 9000,
+            "error_rate_pct": 65.05555555555556,
+            "latency_ms": {
+              "p50": 13.60597,
+              "p95": 269.185192,
+              "p99": 2153.690615
+            },
+            "accepted_latency_ms": {
+              "p50": 23.311751,
+              "p95": 31.424499,
+              "p99": 1745.03744
+            },
+            "stored_after_s": {
+              "p50": 0.023311751000000002,
+              "p95": 0.031424499,
+              "p99": 1.7450374400000002
+            }
+          },
+          "recovery": {
+            "requests": 300,
+            "error_rate_pct": 23.0,
+            "latency_ms": {
+              "p50": 23.120192,
+              "p95": 2105.174236,
+              "p99": 2480.526525
+            },
+            "accepted_latency_ms": {
+              "p50": 23.039759,
+              "p95": 28.338033,
+              "p99": 2401.163963
+            },
+            "stored_after_s": {
+              "p50": 0.023039759,
+              "p95": 0.028338033,
+              "p99": 2.401163963
+            }
+          }
+        }
+      }
+    ],
+    "queued": [
+      {
+        "requests": 18599,
+        "not_sent_by_load_generator": 0,
+        "rejected": 0,
+        "status_codes": {
+          "200": 18599
+        },
+        "accepted": 18599,
+        "accepted_but_not_stored": 0,
+        "stored": 18599,
+        "drain_after_spike_s": 981.886,
+        "drain_rate_per_s": 15.575127866167763,
+        "phases": {
+          "baseline": {
+            "requests": 299,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 16.635261,
+              "p95": 26.525179,
+              "p99": 47.768187
+            },
+            "accepted_latency_ms": {
+              "p50": 16.635261,
+              "p95": 26.525179,
+              "p99": 47.768187
+            },
+            "stored_after_s": {
+              "p50": 0.057,
+              "p95": 0.895,
+              "p99": 1.965
+            }
+          },
+          "spike 1st half": {
+            "requests": 9000,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 6.827812,
+              "p95": 19.430657,
+              "p99": 42.05582
+            },
+            "accepted_latency_ms": {
+              "p50": 6.827812,
+              "p95": 19.430657,
+              "p99": 42.05582
+            },
+            "stored_after_s": {
+              "p50": 225.321,
+              "p95": 451.4,
+              "p99": 512.746
+            }
+          },
+          "spike 2nd half": {
+            "requests": 9000,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 6.897394,
+              "p95": 20.591327,
+              "p99": 41.83777
+            },
+            "accepted_latency_ms": {
+              "p50": 6.897394,
+              "p95": 20.591327,
+              "p99": 41.83777
+            },
+            "stored_after_s": {
+              "p50": 719.595,
+              "p95": 961.047,
+              "p99": 978.331
+            }
+          },
+          "recovery": {
+            "requests": 300,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 13.018182,
+              "p95": 21.64919,
+              "p99": 59.310449
+            },
+            "accepted_latency_ms": {
+              "p50": 13.018182,
+              "p95": 21.64919,
+              "p99": 59.310449
+            },
+            "stored_after_s": {
+              "p50": 909.314,
+              "p95": 971.176,
+              "p99": 976.963
+            }
+          }
+        }
+      },
+      {
+        "requests": 18599,
+        "not_sent_by_load_generator": 0,
+        "rejected": 0,
+        "status_codes": {
+          "200": 18599
+        },
+        "accepted": 18599,
+        "accepted_but_not_stored": 0,
+        "stored": 18599,
+        "drain_after_spike_s": 994.068,
+        "drain_rate_per_s": 15.554267917285337,
+        "phases": {
+          "baseline": {
+            "requests": 299,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 20.882621,
+              "p95": 41.278439,
+              "p99": 64.150603
+            },
+            "accepted_latency_ms": {
+              "p50": 20.882621,
+              "p95": 41.278439,
+              "p99": 64.150603
+            },
+            "stored_after_s": {
+              "p50": 0.068,
+              "p95": 0.091,
+              "p99": 0.115
+            }
+          },
+          "spike 1st half": {
+            "requests": 9000,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 7.073236,
+              "p95": 19.194509,
+              "p99": 42.030479
+            },
+            "accepted_latency_ms": {
+              "p50": 7.073236,
+              "p95": 19.194509,
+              "p99": 42.030479
+            },
+            "stored_after_s": {
+              "p50": 243.755,
+              "p95": 468.655,
+              "p99": 521.173
+            }
+          },
+          "spike 2nd half": {
+            "requests": 9000,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 6.990308,
+              "p95": 18.272682,
+              "p99": 40.192626
+            },
+            "accepted_latency_ms": {
+              "p50": 6.990308,
+              "p95": 18.272682,
+              "p99": 40.192626
+            },
+            "stored_after_s": {
+              "p50": 732.684,
+              "p95": 969.589,
+              "p99": 985.525
+            }
+          },
+          "recovery": {
+            "requests": 300,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 8.200031,
+              "p95": 20.092933,
+              "p99": 23.654842
+            },
+            "accepted_latency_ms": {
+              "p50": 8.200031,
+              "p95": 20.092933,
+              "p99": 23.654842
+            },
+            "stored_after_s": {
+              "p50": 934.833,
+              "p95": 981.506,
+              "p99": 987.338
+            }
+          }
+        }
+      },
+      {
+        "requests": 18599,
+        "not_sent_by_load_generator": 0,
+        "rejected": 0,
+        "status_codes": {
+          "200": 18599
+        },
+        "accepted": 18599,
+        "accepted_but_not_stored": 0,
+        "stored": 18599,
+        "drain_after_spike_s": 973.863,
+        "drain_rate_per_s": 15.822554096418079,
+        "phases": {
+          "baseline": {
+            "requests": 299,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 27.120595,
+              "p95": 49.515896,
+              "p99": 87.628726
+            },
+            "accepted_latency_ms": {
+              "p50": 27.120595,
+              "p95": 49.515896,
+              "p99": 87.628726
+            },
+            "stored_after_s": {
+              "p50": 0.077,
+              "p95": 0.107,
+              "p99": 0.138
+            }
+          },
+          "spike 1st half": {
+            "requests": 9000,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 6.854896,
+              "p95": 19.149212,
+              "p99": 43.397571
+            },
+            "accepted_latency_ms": {
+              "p50": 6.854896,
+              "p95": 19.149212,
+              "p99": 43.397571
+            },
+            "stored_after_s": {
+              "p50": 240.192,
+              "p95": 465.771,
+              "p99": 531.561
+            }
+          },
+          "spike 2nd half": {
+            "requests": 9000,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 6.945909,
+              "p95": 19.0471,
+              "p99": 49.366171
+            },
+            "accepted_latency_ms": {
+              "p50": 6.945909,
+              "p95": 19.0471,
+              "p99": 49.366171
+            },
+            "stored_after_s": {
+              "p50": 721.194,
+              "p95": 950.095,
+              "p99": 969.995
+            }
+          },
+          "recovery": {
+            "requests": 300,
+            "error_rate_pct": 0.0,
+            "latency_ms": {
+              "p50": 14.481878,
+              "p95": 21.357062,
+              "p99": 53.547611
+            },
+            "accepted_latency_ms": {
+              "p50": 14.481878,
+              "p95": 21.357062,
+              "p99": 53.547611
+            },
+            "stored_after_s": {
+              "p50": 914.894,
+              "p95": 960.643,
+              "p99": 967.684
+            }
+          }
+        }
+      }
+    ]
+  },
+  "limits": {
+    "account_lambda_concurrency_limit": 10,
+    "dlq_messages": 0,
+    "direct": {
+      "lambda_throttles": 16639.0,
+      "lambda_errors": 0.0,
+      "lambda_max_concurrency": 10.0,
+      "dynamodb_write_throttle_events": 4075.0
+    },
+    "queued": {
+      "lambda_throttles": 0.0,
+      "lambda_errors": 0.0,
+      "lambda_max_concurrency": 2.0,
+      "dynamodb_write_throttle_events": 0
+    }
+  }
+}
